@@ -1,85 +1,91 @@
-**English** | [简体中文](./README.zh-CN.md)
+# DayZ Local Server Mod Manager V2（旧版，已停止维护）
 
-# DayZ Local Server Mod Manager V2
+> [!WARNING]
+> **此仓库已停止维护，不再接收功能更新或错误修复。** 本仓库保留的是旧版 V2（v2.1.0）的代码与文档。
+>
+> 请前往最新项目仓库获取最新版本：
+> **https://github.com/RichardVincent1324/DayZ-Local-Server-Mod-Manager**
+>
+> 本仓库根目录中的 `LocalServer.example.bat` 仅用于当前旧版 V2 的 2.1.0；最新版本所需文件请以新仓库发布内容为准。
 
-> **A Windows desktop app that makes heavily modded DayZ local servers and single-player PvE easier to set up and manage.**
+> **一款 Windows 桌面应用，让使用大量模组的 DayZ 本地服务器和单人 PvE 更容易搭建与管理。**
 
-**DayZ Local Server Mod Manager V2** simplifies managing heavily modded DayZ local servers and single-player PvE, letting you organize mod presets and load order, switch maps, configure the loot economy and server launch settings, and manage world-progress saves—all from one graphical application.
+**DayZ Local Server Mod Manager V2** 将使用大量模组的 DayZ 本地服务器和单人 PvE 管理流程整合到一个图形化应用中。你可以在这里整理模组预设和加载顺序、切换地图、配置战利品经济系统与服务器启动参数，以及管理世界进度存档。
 
-V2 is the successor to the original [DayZ Local Server Mod Manager](https://github.com/RichardVincent1324/DayZ-Local-Server-Mod-Manager), completely rebuilt with **C# / .NET 8 and WPF**.
+V2 是原版 DayZ-Mod-Manager-legacy 的继任版本，使用 **C# / .NET 8 和 WPF** 完全重构。该版本现已作为旧版停止维护；最新简化版请前往 [DayZ-Local-Server-Mod-Manager](https://github.com/RichardVincent1324/DayZ-Local-Server-Mod-Manager)。
 
 ---
 
-## Screenshots
+## 截图
 
 <img width="49%" alt="Mod Manage Tab" src="./assets/main_mod_manage_tab.png" /> <img width="49%" alt="Preset Types Tab" src="./assets/main_preset_types_tab.png" />
 
 ---
 
-## ⬇️ Download
+## ⬇️ 下载
 
-### [Download DayZ Local Server Mod Manager V2](https://github.com/RichardVincent1324/DayZ-Local-Server-Mod-Manager-V2/releases/latest)
+### [下载 DayZ Local Server Mod Manager V2](https://github.com/RichardVincent1324/DayZ-Local-Server-Mod-Manager-V2/releases/latest)
 
-**Latest stable release: v2.1.0**
+**最新稳定版本：v2.1.0**
 
 * Windows x64
-* Self-contained
-* No separate .NET runtime installation required
-* Single executable
+* 独立运行版本（Self-contained）
+* 无需单独安装 .NET 运行时
+* 单个可执行文件
 
-> V2 manages an installed DayZ Server folder. It does **not** install or replace DayZ Server itself.
-
----
-
-## What does V2 do?
-
-Managing a heavily modded DayZ local server often means repeatedly dealing with Workshop folders, load order, junctions, batch-file parameters, mission files, XML configuration, map profiles, and save data.
-
-V2 brings that workflow into one Windows application so you can spend less time editing files by hand and more time playing.
+> V2 管理的是已安装好的 DayZ Server 文件夹。它**不会**安装或替换 DayZ Server 本身。
 
 ---
 
-## Getting Started
+## V2 能做什么？
 
-### 1. Install DayZ and DayZ Server
+管理一个使用大量模组的 DayZ 本地服务器，往往意味着需要反复处理 Workshop 文件夹、加载顺序、目录联接、批处理文件参数、任务文件、XML 配置、地图配置文件以及存档数据。
+
+V2 将这些工作流程整合进一个 Windows 应用中，让你少花时间手动编辑文件，把更多时间留给游戏。
+
+---
+
+## 入门指南
+
+### 1. 安装 DayZ 和 DayZ Server
 
 <img width="45%" alt="Steam installations" src="./assets/install_dayz_and_server.png" />
 
-Before you begin, make sure you have:
+开始之前，请确保你已经：
 
-- DayZ installed.
-- DayZ Server installed (via Steam).
-- Your DayZ Server folder available locally.
+- 安装了 DayZ。
+- 已通过 Steam 安装 DayZ Server。
+- 本地可以访问 DayZ Server 文件夹。
 
-Make sure your DayZ Server folder contains its standard files, including `serverDZ.cfg` and the `mpmissions` directory.
+确保 DayZ Server 文件夹中包含标准文件，例如 `serverDZ.cfg` 和 `mpmissions` 目录。
 
-### 2. Download V2
+### 2. 下载 V2
 
-Download the latest release:
+下载最新版本：
 
 **https://github.com/RichardVincent1324/DayZ-Local-Server-Mod-Manager-V2/releases/latest**
 
 
-### 3. Download the required launch batch file
+### 3. 下载必需的启动批处理文件
 
-The V2 repository does **not** currently include `LocalServer.example.bat`. Download it from the original project:
+V2 当前 2.1.0 版本配套的 `LocalServer.example.bat` 已放在本仓库根目录。请从本仓库下载：
 
-**https://github.com/RichardVincent1324/DayZ-Local-Server-Mod-Manager/blob/main/LocalServer.example.bat**
+**https://github.com/RichardVincent1324/DayZ-Local-Server-Mod-Manager-V2/blob/main/LocalServer.example.bat**
 
-It is recommended to place both the downloaded executable and the batch file in your DayZ Server root. For example:
+建议将下载的可执行文件和批处理文件都放在 DayZ Server 根目录下。例如：
 
 ```text
 D:\...\DayZServer\DayZModManagerV2-v2.1.x-win-x64.exe
 D:\...\DayZServer\LocalServer.example.bat
 ```
 
-Open `LocalServer.example.bat` and set `serverDirectory` to your actual DayZ Server folder:
+打开 `LocalServer.example.bat`，将 `serverDirectory` 设置为你的 DayZ Server 实际安装目录：
 
 <img width="45%" alt="Settings Tab" src="./assets/set_batch_serverDirectory.png" />
 
-To find your DayZ Server folder, open Steam and select **DayZ Server → Manage → Browse Local Files**.
+要找到你的 DayZ Server 文件夹，打开 Steam，选择 **DayZ Server → 管理 → 浏览本地文件**。
 
-The template defines variables that V2 expects, including the following:
+模板中定义了 V2 需要使用的变量，包括：
 
 ```bat
 set "serverDirectory=C:\Path\To\DayZServer"
@@ -88,24 +94,24 @@ set "serverConfig=DayZ-Mod-Manager-V2\...\serverDZ.cfg"
 set "serverProfile=DayZ-Mod-Manager-V2\...\profiles"
 ```
 
-At minimum, set `serverDirectory` to your DayZ Server installation path. You can also adjust the server port, CPU count, and other launch settings as needed.
+至少需要将 `serverDirectory` 设置为 DayZ Server 的安装路径。你也可以根据需要调整服务器端口、CPU 核心数和其他启动设置。
 
-The template must contain all three manager-owned lines: `set "modList=-mod=...`, `set "serverProfile=...` and `set "serverConfig=...`. On every Apply, V2 rewrites these lines. `modList` receives the active preset's mod list, while `serverProfile` and `serverConfig` point to the active preset's `profiles` folder and `serverDZ.cfg`.
+模板必须包含以下三行由管理器负责维护的配置：`set "modList=-mod=...`、`set "serverProfile=...` 和 `set "serverConfig=...`。每次点击 Apply 时，V2 都会重写这三行：`modList` 写入当前预设的模组列表，`serverProfile` 和 `serverConfig` 则指向当前预设的 `profiles` 文件夹和 `serverDZ.cfg`。
 
 > [!WARNING]
-> After V2 is configured to use the batch file, do not manually edit the `modList` section. V2 owns and rewrites that section when applying your mod configuration.
+> 在 V2 配置为使用该批处理文件后，请勿再手动编辑 `modList` 部分。应用模组配置时，这一部分由 V2 负责管理和重写。
 
-### 4. Configure the local server (signature verification off)
+### 4. 配置本地服务器（关闭签名验证）
 
-V2 is designed for local/solo play and does not manage DayZ `.bikey` / `.bisign` signature deployment.
+V2 面向本地/单人游戏，不负责部署 DayZ 的 `.bikey` / `.bisign` 签名文件。
 
-For the intended local-server workflow, open `serverDZ.cfg`. The DayZ default value is:
+若要按照预期方式使用本地服务器，请打开 `serverDZ.cfg`。DayZ 的默认值为：
 
 ```cfg
 verifySignatures = 2;   // Verifies .pbos against .bisign files. (only 2 is supported)
 ```
 
-Locate this existing line and change the value from `2` to `0`. Do not insert a duplicate entry.
+找到这一现有配置行，将数值从 `2` 改为 `0`。不要重复添加一条相同配置行。
 
 ```cfg
 verifySignatures = 0;
@@ -113,316 +119,304 @@ verifySignatures = 0;
 
 <img width="45%" alt="Disable bikey verification" src="./assets/disable_bikey_verification.png" />
 
-`verifySignatures = 0` disables PBO signature verification, which is required for this local-mod workflow.
+`verifySignatures = 0` 会禁用 PBO 签名验证，这是此本地模组工作流程所必需的设置。
 
 > [!IMPORTANT]
-> Do this **before you create any preset**, including `__default_preset__`. When a preset is created, it copies the current `serverDZ.cfg`. If you change only the server-root `serverDZ.cfg` after a preset already exists, that preset keeps its old copy and is not updated. To fix an existing preset, edit that preset's own `serverDZ.cfg`.
+> 请务必在创建任何预设之前完成此操作，包括 `__default_preset__`。创建预设时，V2 会复制当时的 `serverDZ.cfg`。如果预设已经创建，你之后才修改服务器根目录下的 `serverDZ.cfg`，已有预设中的副本不会随之更新。若要修正已有预设，请编辑该预设目录中的 `serverDZ.cfg`。
 
 > [!CAUTION]
-> This setup is intended for a private local server. Do not use V2 as a public-server security or signature-management solution.
+> 此配置仅适用于私人本地服务器。请勿将 V2 当作公共服务器的安全管理或签名管理工具。
 
-### 5. Configure V2 settings
+### 5. 配置 V2 设置
 
-Open V2 and configure:
+打开 V2 并配置以下项目：
 
-- **Workshop path** — the directory containing your installed `@...` mod folders:
+- **Workshop 路径** — 存放已安装的 `@...` 模组文件夹的目录：
 
-  Valid examples:
+  有效示例：
 
-  ```text
-  1. <SteamLibrary>\steamapps\common\DayZ\!Workshop  → valid (recognized by name).
-
-  2. ...\DayZ (with a !Workshop child)               → resolves to !Workshop → valid.
-
-  3. ...\DayZ (no !Workshop) or an empty !Workshop   → valid by name, but discovery
-                                                       warns if it finds 0 mods.
-
-  4. D:\CustomModFolder directly containing @mod     → valid (recognized by content).
   ```
+  1. <SteamLibrary>\steamapps\common\DayZ\!Workshop  → 有效（通过名称识别）。
 
-  Rejected examples:
+  2. ...\DayZ（含 !Workshop 子文件夹）               → 解析到 !Workshop → 有效。
+
+  3. ...\DayZ（无 !Workshop）或空的 !Workshop        → 名称判定有效，但发现
+                                                    0 个模组时会发出警告。
+
+  4. D:\CustomModFolder 直接包含 @mod                → 有效（通过内容识别）。
+  ```
+  无效示例：
 
   ```text
   1. ...\steamapps\common
-     (its @mod folders are one level deeper)              → rejected.
+     （其 @mod 文件夹在更深一层）       → 拒绝.
 
-  2. An unrelated directory with no direct @mod folder    → rejected.
+  2. 直接没有 @mod 文件夹的不相关目录    → 拒绝.
   ```
 
-- **Server path** — the directory containing `DayZServer_x64.exe` and `serverDZ.cfg`.
-- **Batch file** — the `LocalServer.example.bat` file you prepared in the previous step.
+- **服务器路径** — 包含 `DayZServer_x64.exe` 和 `serverDZ.cfg` 的目录。
+- **批处理文件** — 上一步准备好的 `LocalServer.example.bat` 文件。
 
 > [!IMPORTANT]
-> **Newly downloaded Workshop mods do not appear in `!Workshop` until DayZ has processed them.**
-> After you subscribe to or download mods in Steam, launch the **DayZ client once**. DayZ then writes the downloaded mods into `!Workshop`. If you open V2 immediately after downloading mods, those mods will **not** appear in the **Available** list. Close V2, start DayZ once, then reopen V2 and check again.
+> **刚从创意工坊下载的模组不会立刻出现在 `!Workshop` 中，需要 DayZ 处理一次后才会写入。**
+> 在 Steam 中订阅或下载模组后，请**先启动一次 DayZ 客户端**。DayZ 会在此时把下载好的模组写入 `!Workshop`。如果你在下载完模组后立刻打开 V2，这些模组将**不会**出现在 **可用（Available）** 列表中。请关闭 V2，启动一次 DayZ，然后重新打开 V2 再查看。
 
 
-### 6. ✅ Setup complete :tada: :confetti_ball:
+### 6. ✅ 设置完成 :tada: :confetti_ball:
 
-> Your local DayZ server environment is ready. Continue below to learn about available features.
+> 你的 DayZ 本地服务器环境现已准备就绪。继续阅读下文，来了解可用功能。
 
 ---
 
-## Structure Overview
+## 目录结构概览
 
-V2 organizes your server environment into a hierarchy:
+V2 按照以下层级组织服务器环境：
 
-- V2 discovers **maps** from the server's `mpmissions` directory. A folder is treated as a map only when it contains `cfgeconomycore.xml`. Common examples include `dayzOffline.chernarusplus`, `dayzOffline.enoch`, and `dayzOffline.sakhal`.
-- Each map can contain multiple **presets**. A preset has its own `serverDZ.cfg`, mod order, `type_files.json`, `type_files`, `profiles`, and independent live-world storage. Mod data written outside `profiles` is not isolated per preset.
-- Every preset is assigned a unique `instanceId`.
-- DayZ uses that `instanceId` to name the preset's live world folder: `mpmissions\<mapName>\storage_<instanceId>`.
-- Stored progress saves live in the preset's `saves` folder. Each save contains a copy of the world data and a `save-meta.json` file.
-- Because every preset has a distinct `instanceId`, presets never share or overwrite each other's live world or stored saves.
+- V2 会从服务器的 `mpmissions` 目录中发现**地图**。只有包含 `cfgeconomycore.xml` 的文件夹才会被识别为地图。常见示例包括 `dayzOffline.chernarusplus`、`dayzOffline.enoch` 和 `dayzOffline.sakhal`。
+- 每张地图可以包含多个**预设**。每个预设拥有自己的 `serverDZ.cfg`、模组顺序、类型配置、`type_files`、`profiles` 和独立的实时世界存储。写入 `profiles` 之外的模组数据不会按预设隔离。
+- 每个预设都会分配一个唯一的 `instanceId`。
+- DayZ 使用该 `instanceId` 为预设的实时世界目录命名：`mpmissions\<mapName>\storage_<instanceId>`。
+- 已保存的世界进度存档位于预设的 `saves` 文件夹中。每个存档都包含一份世界数据副本和一个 `save-meta.json` 文件。
+- 由于每个预设都有独立的 `instanceId`，不同预设之间不会共享或覆盖彼此的实时世界或已保存的存档。
 
-This structure lets you manage multiple maps, presets, and save slots without their world data overlapping.
+这种结构让你可以管理多张地图、多个预设和多个存档位，同时避免不同预设的世界数据相互干扰。
 
 <img width="100%" alt="Structure overview diagram" src="./assets/V2_structure_overview.png" />
 
 ---
 
-## Feature Guide
+## 功能指南
 
-### 1. Drag to reorder mods
+### 1. 拖动以调整模组顺序
 
-- While dragging, scroll the list using the mouse wheel, or hover near the top/bottom edge for auto-scrolling.
-- The `#` markers represent the mods' actual load order in the launch batch file.
+- 拖动时，可以使用鼠标滚轮滚动列表，也可以将鼠标悬停在列表顶部或底部边缘以自动滚动。
+- `#` 标记表示模组在启动批处理文件中的实际加载顺序。
 
 <img width="45%" alt="Mod drag-reorder tip" src="./assets/drag_to_reorder.png" />
 
-### 2. Type-file selection
+### 2. 选择类型文件
 
-- Do not check every detected type file without reviewing it first.
-- Avoid selecting two files that target the same type template (the same template name with different data). DayZ uses the later entry for the same template, which can override the earlier one.
-- For unrecognized files, use the **Open Mod Folder** button to inspect them before assigning a file type. Assigning a file to the wrong type may prevent the server from starting.
-- When you check an unrecognized file, it is assigned the **Types** role by default. If it is a Spawnable Types file, expand the dropdown and choose **Spawnable**.
+- 不要不经检查就勾选所有检测到的文件。
+- 避免同时选择两个针对同一类型模板的文件（模板名相同，但数据不同）。对于同名模板，DayZ 会采用靠后的条目，因此后面的条目可能覆盖前面的条目。
+- 对于无法识别的文件，先用 **打开模组文件夹（Open Mod Folder）** 按钮检查文件，再为其指定类型。指定错误的类型可能导致服务器无法启动。
+- 勾选无法识别的文件时，它默认被设为 **Types** 类型。如果该文件属于 Spawnable Types 文件，展开下拉菜单并选择 **Spawnable**。
 
 <img width="45%" alt="Type file selection example 1" src="./assets/type_select_example_1.png" /> <img width="45%" alt="Type file selection example 2" src="./assets/type_select_example_2.png" />
 
-### 3. Folder shortcuts for frequently edited files
+### 3. 快速打开经常需要编辑的文件夹
 
-- The icon beside **Current Map** opens the active preset's `profiles` folder, where you can edit mod configurations such as VppAdminTools.
-- The icon beside **Types Config** opens the active preset's `type_files` folder, which contains its configured type files. Mod authors provide these template files, which are copied from the Workshop; you can edit them if needed.
+- **当前地图（Current Map）** 旁边的图标会打开当前预设的 `profiles` 文件夹，你可以在其中编辑 VppAdminTools 等模组的配置。
+- **类型配置（Types Config）** 旁边的图标会打开当前预设的 `type_files` 文件夹，其中存放已配置的类型文件。这些模板文件由模组作者提供，并从 Workshop 复制而来；你可以根据需要编辑它们。
 
 <img width="45%" alt="Open folder icons" src="./assets/open_in_file_explore_icons.png" />
 
-### 4. Edit a preset's server configuration
+### 4. 编辑预设的服务器配置
 
-- Click either folder icon to open its folder, then go up one level to reach the preset folder.
-- `serverDZ.cfg` is stored in that preset folder. Edit its settings as needed.
+- 点击任意一个文件夹图标打开对应文件夹，然后返回上一级目录，即可进入预设文件夹。
+- `serverDZ.cfg` 就存放在该预设文件夹中。你可以根据需要编辑其中的设置。
 
 <img width="45%" alt="Preset folder path" src="./assets/reach_preset_folder.png" /> <img width="45%" alt="Edit preset world config" src="./assets/edit_preset_world_config.png" />
 
 > [!WARNING]
-> Do NOT alter the line **`instanceId = N;`**. It is fixed by the preset's `instanceId` stored in `preset-meta.json`; changing it points the server at a different `storage_<id>` and makes the preset fall out of sync.
+> **请勿**修改 **`instanceId = N;`** 这一行。它由 `preset-meta.json` 中保存的预设 `instanceId` 固定指定。修改该值会使服务器指向另一个 `storage_<id>`，从而导致预设与实际世界数据不同步。
 
-### 5. Multi-select type files
+### 5. 多选类型文件
 
-- Click and drag to select multiple type files, or press `Ctrl+A` to select all.
+- 点击并拖动即可选择多个类型文件，也可以按 `Ctrl+A` 全选。
 
 <img width="45%" alt="Multi-select type files" src="./assets/types_list_multi_select.png" />
 
-### 6. Live-world storage indicator
+### 6. 实时世界存储状态指示灯
 
-A small circular indicator in the bottom-right corner of the main window stays visible across all tabs and shows whether the active preset has a live world.
+主窗口右下角有一个小型圆形指示灯，它会在所有选项卡中一直可见，用于指示当前预设是否拥有实时世界。
 
 <img width="45%" alt="Steam installations" src="./assets/live_world_indicator.png" />
 
 
-- **Green** — the active preset's live storage folder `mpmissions\<currentMapName>\storage_<instanceId>` exists on disk. Its tooltip shows the associated folder.
-- **Light gray** — the folder does not exist. Its tooltip shows the expected `storage_<instanceId>` folder.
-- The indicator checks only the active preset's own storage folder. Orphaned `storage_<id>` folders shown in the **Progress Saves** list never affect it.
-- It updates automatically when switching presets or maps, applying configuration, or performing save / wipe world actions.
+- **绿色** — 当前预设的实时存储文件夹 `mpmissions\<currentMapName>\storage_<instanceId>` 已存在于磁盘中。将鼠标悬停在指示灯上，可以查看对应文件夹。
+- **浅灰色** — 该文件夹不存在。悬停提示会显示预期的 `storage_<instanceId>` 文件夹。
+- 指示灯只检查当前预设自己的存储文件夹。**进度存档（Progress Saves）** 列表中显示的孤立 `storage_<id>` 文件夹不会影响指示灯状态。
+- 切换预设或地图、应用配置，以及执行保存/清除世界操作时，指示灯都会自动更新。
 
-### 7. Important limitation: Incomplete mod-configuration isolation
+### 7. 重要限制：无法完全隔离模组配置
 
-Although presets isolate most server state, including `profiles`, `type_files`, mod junctions, preset-specific `serverDZ.cfg`, and per-preset world storage, **V2 cannot provide complete environment isolation for every possible mod**.
+虽然预设可以隔离大部分服务器状态，包括 `profiles`、`type_files`、模组目录联接、预设专属的 `serverDZ.cfg` 以及各预设独立的世界存储，但 **V2 无法保证所有模组都能实现完整的环境隔离**。
 
-Some mods write runtime‑generated configuration or data folders **outside the preset‑owned `profiles` directory**.
-A common example is `DayZ-Expansion-AI`, which maintains a separate set of configuration files here:
+有些模组会在预设管理的 `profiles` 目录**之外**写入运行时生成的配置文件或数据文件夹。
+一个常见例子是 `DayZ-Expansion-AI`，它会在以下位置维护一套独立的配置文件：
 ```
 mpmissions\<mapName>\expansion
 ```
-Files in these locations are outside V2’s preset-managed scope. They are **not copied, swapped, or isolated when you switch presets**.
+这些位置中的文件不属于 V2 的预设管理范围。**切换预设时，这些文件不会被复制、替换或隔离**。
 
-All presets for the same map will share these external mod files; edits to those files will affect every preset on that map.
+同一张地图下的所有预设都会共用这些外部模组文件；修改这些文件会影响该地图下的每一个预设。
 
-This is intentional: automatically handling arbitrary mod-specific external directories would add substantial complexity, and this tool **does not aim to provide complete mod-environment isolation**.
+这是有意为之：自动处理任意模组特有的外部目录会显著增加复杂度，而本工具**并不以实现完整的模组环境隔离为目标**。
 
-Mods that keep all their configuration within the `profiles` folder are isolated as expected.
-If you use mods that write data outside `profiles`, you must manually back up, manage, or swap those external folders when using multiple presets on the same map.
+如果某个模组将所有配置都保存在 `profiles` 文件夹中，它就会按预期实现隔离。
+如果你使用的模组会在 `profiles` 之外写入数据，那么在同一张地图下使用多个预设时，你必须手动备份、管理或切换这些外部文件夹。
 
-### 8. Optional: Remove BattlEye for local-only gameplay
-Since V2 is built exclusively for private local single‑player servers, **the BattlEye anti‑cheat provides no benefit for this use case**. It only introduces unwanted background CPU and I/O performance overhead.
+### 8. 可选：移除 BattlEye，仅用于本地游戏
+由于 V2 专门面向私人本地单人服务器，**BattlEye 反作弊系统对这一使用场景没有实际帮助**，反而会带来不必要的后台 CPU 和 I/O 性能开销。
 
-You can use the community tool **DayZ-Server-Battleye-Remover** to patch your `DayZServer_x64.exe` and bypass BattlEye:
+你可以使用社区工具 **DayZ-Server-Battleye-Remover** 修补 `DayZServer_x64.exe`，以绕过 BattlEye：
 > https://github.com/JonathanEke/DayZ-Server-Battleye-Remover
 
 > [!CAUTION]
-> This executable patch is **for local private use only**. Never run this modified binary on any publicly reachable server. This is an external third‑party tool and is not maintained by this project; please report any bugs or problems to its original GitHub repository.
+> 此可执行文件补丁**仅供本地私人用途**。切勿在任何可通过公网访问的服务器上运行修改后的二进制文件。这是一个外部第三方工具，并非由本项目维护；如遇到错误或问题，请向其原始 GitHub 仓库反馈。
 
-### 9. Server‑side mod loading (-serverMod=) is not managed
-This tool focuses on managing the -mod= parameter and full preset environments, which covers most mod use cases for local single‑player / PvE gameplay.
+### 9. 服务端模组加载（-serverMod=）不受工具管理
+本工具主要用于管理 `-mod=` 参数和完整的预设环境，足以覆盖本地单人 / PvE 游戏中的大多数模组使用场景。
 
-`-serverMod=` (server‑side‑only mod loading) has very few practical use‑cases in local solo play, and the maintenance overhead far outweighs the benefit. Consistent with the limitation described in point 7 above, this tool does **not** aim to support every possible mod‑loading scenario.
+在本地单人游戏中，`-serverMod=`（仅在服务端加载模组）的实际用途很少，维护成本远高于其带来的收益。与上文第 7 点所述的限制一致，本工具并**不打算支持所有可能的模组加载场景**。
 
-**For advanced users who require `-serverMod=`:**
-> Important note: DZMMV2 will **not create directory junctions** for mods added to `-serverMod=`. Mods here cannot reference files inside Steam’s `!Workshop` folder. Physical copies of mod folders must reside directly inside your DayZServer root directory. This batch‑file variable will never be overwritten or modified by the Mod Manager during Apply or preset switching.
+**需要使用 `-serverMod=` 的高级用户请注意：**
+> 重要说明：对于添加到 `-serverMod=` 的模组，DZMMV2 **不会创建目录联接**。这些模组无法引用 Steam 的 `!Workshop` 文件夹中的文件。模组文件夹必须以实体副本的形式直接拷贝到 DayZServer 根目录中。点击 Apply 或切换预设时，管理器绝不会覆盖或修改此批处理文件变量。
 
-Manual setup steps:
-1. Find your target server‑only mod folder (folder starting with `@`) inside Steam’s `!Workshop` directory. Copy the **complete physical mod folder** into your `DayZServer` root folder.
-2. Open your launch `.bat` file and populate the `serverMod` variable with your mod names. Separate multiple mods using semicolons `;`.
+手动配置步骤：
+1. 在 Steam 的 `!Workshop` 目录中找到目标纯服务端模组文件夹（文件夹名称以 `@` 开头）。将该**完整的实体模组文件夹**复制到 `DayZServer` 根目录中。
+2. 打开启动 `.bat` 文件，在 `serverMod` 变量中填写模组名称。多个模组之间使用分号 `;` 分隔。
 
-Example batch configuration:
+批处理配置示例：
 ```bat
 set "serverMod=-serverMod=@MyServerMod;@AnotherServerOnlyMod"
 ```
 
 ---
 
-## Features
+## 功能特性
 
-### Mod management
+### 模组管理
 
-- Find installed DayZ mods in your configured Workshop folder or custom folder.
-- Use the **Loaded** and **Available** lists to see which mods are active and which are ready to load.
-- Find a mod quickly with the search bar.
-- Load or unload mods directly, including from search results.
-- Drag and drop mods to change the order in which the server loads them.
-- Use **Remove Missing** to remove list entries for mods that are missing from disk.
-- If a loaded mod folder is missing, V2 marks that mod as missing.
-- Click **Apply** to apply the selected mods to your local server.
+- 在已配置的 Workshop 文件夹或自定义文件夹中查找已安装的 DayZ 模组。
+- 通过 **已加载（Loaded）** 和 **可用（Available）** 列表，查看当前已启用和可供加载的模组。
+- 使用搜索栏快速查找模组。
+- 直接加载或卸载模组，也可以在搜索结果中执行这些操作。
+- 通过拖拽模组来调整服务器加载顺序。
+- 使用 **Remove Missing (移除缺失)** 移除磁盘上已缺失模组的列表条目。
+- 如果已加载的模组文件夹缺失，V2 会将该模组标记为缺失。
+- 点击 **Apply（应用）**，将所选模组配置应用到本地服务器。
 
-### Junctions and batch-file management
+### 目录联接与批处理文件管理
 
-- When you load mods, V2 gives the server access to them through Windows folder links called junctions. These links sit in a separate subfolder for each preset inside `DZMMV2_ModList` (for example `DZMMV2_ModList\1\@CF`), named using that preset's `instanceId`. Switching presets does not recreate or delete another preset's junctions.
-- The mod paths are written relative to the DayZ Server root folder, for example `DZMMV2_ModList/1/@CF`. (In the batch file, these paths use forward slashes.)
+- 加载模组时，V2 会通过 Windows 文件夹链接（称为目录联接，junction）让服务器访问这些模组。这些链接位于 `DZMMV2_ModList` 中，并按预设分别存放在独立的子文件夹内（例如 `DZMMV2_ModList\1\@CF`）；子文件夹以对应预设的 `instanceId` 命名。切换预设不会重新创建或删除其他预设的目录联接。
+- 模组路径采用相对于 DayZ Server 根目录的写法，例如 `DZMMV2_ModList/1/@CF`。（在批处理文件中，这些路径使用正斜杠。）
 
 ```
 📂 DZMMV2_ModList/
-├── 📂 1/                    → Junction folder for preset with instanceId 1
-│   ├── 🔗 @CF               → Junction → Steam Workshop\...
-│   └── 🔗 @AnotherMod       → Junction → Steam Workshop\...
+├── 📂 1/                    → instanceId 为 1 的预设的目录联接文件夹
+│   ├── 🔗 @CF               → 目录联接 → Steam Workshop\...
+│   └── 🔗 @AnotherMod       → 目录联接 → Steam Workshop\...
 │
-├── 📂 2/                    → Junction folder for preset with instanceId 2
+├── 📂 2/                    → instanceId 为 2 的预设的目录联接文件夹
 │   ├── 🔗 @CF
 │   └── ...
 │
 └── 📂 3/ ...
 ```
 
-- When you click Apply, V2 updates the `modList` section of your batch file. This section is managed by V2.
-- If you load many mods, V2 splits the list across several valid `cmd` lines, with ten mod entries per line, instead of using one very long line.
-- When you click Apply, V2 checks the existing junctions and updates them to match the selected setup.
-- Deleting a preset also deletes that preset's junction folder.
+- 点击 Apply 时，V2 会更新批处理文件中的 `modList` 部分。该部分由 V2 管理。
+- 如果加载的模组很多，V2 会将列表拆分到多条有效的 `cmd` 命令行中，每行包含十个模组条目，而不是把所有内容放在一条很长的命令行中。
+- 点击 Apply 时，V2 会检查现有目录联接，并将其更新为与当前选择的配置一致。
+- 删除预设时，也会删除该预设对应的目录联接文件夹。
 
-### Preset & Types
+### 预设与类型配置
 
-#### Map and preset configuration
+#### 地图和预设配置
 
-- Find maps by checking the server's `mpmissions` directory. A mission folder is treated as a map if it contains `cfgeconomycore.xml`.
-- Choose the map you want to use from the dropdown list.
-- Update the `template` line (DayZ uses `template` to store the map name) in the active preset's `serverDZ.cfg`.
+- 通过检查服务器的 `mpmissions` 目录来查找地图。如果任务文件夹中包含 `cfgeconomycore.xml`，就会被识别为地图。
+- 从下拉列表中选择要使用的地图。
+- 更新当前预设 `serverDZ.cfg` 中的 `template` 配置行（DayZ 使用 `template` 保存地图名称）。
 
 <img width="70%" alt="Steam installations" src="./assets/switch_map_template_line.png" />
 
-- Update the batch file's `serverProfile` and `serverConfig` lines so the server uses the active preset's `profiles` folder and `serverDZ.cfg`.
+- 更新批处理文件中的 `serverProfile` 和 `serverConfig` 配置行，让服务器使用当前预设的 `profiles` 文件夹和 `serverDZ.cfg`。
 
-#### Importing type files
+#### 类型文件的识别与分配
 
-- Choose a mod from the **Types Config** dropdown. V2 searches every folder inside that mod for XML files.
-- Select the files you want with the checkboxes in the import window. **Open Mod Folder** opens the mod in File Explorer if you want to inspect its XML files first.
-- Imported files are copied into the active preset's `type_files` folder. They are ordinary files after that; V2 does not keep any link to the mod they came from.
-- If a file with the same name already exists, V2 asks once whether to overwrite it. Choose **No** to skip the collision and import the other selected files.
-- Imported files start unassigned. Assign each file a role in the **File Type** column: `types`, `spawnabletypes`, or `(Unassigned)`.
-- `type_files.json` stores only those filename-to-role assignments. The filesystem determines which files belong to the preset; V2 does not maintain a separate file registry.
-
-#### Type-file table and ordering
-
-- The table shows every `.xml` file directly inside `type_files/`, sorted in natural order (for example, `2_` before `10_`).
-- Double-click a **File Name** cell to rename the file. Enter or leaving the cell commits the rename; Escape cancels. A renamed file keeps its assigned role, and both `type_files.json` and `cfgeconomycore.xml` are updated immediately.
-- Double-click a **File Type** cell to change its role. The selection is saved to `type_files.json` and applied to `cfgeconomycore.xml` immediately.
-- If `cfgeconomycore.xml` cannot be updated, the saved change is kept and V2 reports an error. Click Apply to repair the CE block.
-- Unassigned files remain visible but are not written to `cfgeconomycore.xml`.
-- To control loading priority, rename files. Within each role, V2 writes files to `cfgeconomycore.xml` in natural sort order, and all `types` entries are written before all `spawnabletypes` entries.
+- 搜索模组内的所有文件夹，查找其中的全部 XML 文件。
+- V2 会自动识别文件名中包含 `type` 或 `spawnable` 的文件。其他 XML 文件会单独显示在窗口底部，你可以为每个文件指定 **Types** 或 **Spawnable** 类型。
+- 为无法识别的文件指定类型前，用 **Open Mod Folder (打开模组文件夹)** 在文件资源管理器中检查该模组的 XML 文件。
+- 将你选中的 XML 文件从 Workshop 复制到当前预设的 `type_files` 文件夹中。
+- 在 `types_config.json` 中保存每个文件所分配的类型。V2 会使用这些信息设置 `type` 属性，并在 `cfgeconomycore.xml` 中将每个模组的 types 条目放在 spawnabletypes 条目之前。
+- 类型列表会显示 **模组名称（Mod Name）**、**已配置文件（Configured File）** 和 **文件类型（File Type）**（`type` 或 `spawnable`），方便你快速检查每个文件所分配的类型。
 
 
-#### Loot‑economy integration
-- Add a CE configuration block to `cfgeconomycore.xml`, between `<economycore>` and `<classes>`, so DayZ can read the selected type files.
-- The CE block always uses the same folder path: `db/DZMMV2_Types`.
-  In each mission, a Windows junction at `mpmissions/<mapName>/db/DZMMV2_Types` points to the active preset's `type_files` folder.
-  When you switch presets, V2 points that mission junction to the new preset. When you switch maps, it sets up the junction for the newly selected mission. The `folder` attribute inside `<ce>` always stays `db/DZMMV2_Types`. V2 never copies the type files themselves into mpmissions; it only creates the db/DZMMV2_Types junction.
-- `db/DZMMV2_Types` is a folder link (junction), not a separate copy of the files.
-- Editing XML files through the `DZMMV2_Types` junction (for example, with VPP Admin Tool) changes the actual files in the active preset's `type_files` folder.
-- Do not rename, delete, or change `DZMMV2_Types` yourself; V2 manages it when you click Apply. Saving, loading, or wiping a world does not change where the junction points. If the junction breaks or points to the wrong place, click Apply to repair it.
-- If you manually delete V2's data directory, a broken junction may be left under `db/`. The junction itself does not contain the type files. If you need to clean it up, delete only the junction—not the folder it points to.
+#### 战利品经济系统集成
+- 在 `cfgeconomycore.xml` 的 `<economycore>` 和 `<classes>` 之间添加 CE 配置块，让 DayZ 能够读取所选类型文件。
+- CE 配置块始终使用同一个文件夹路径：`db/DZMMV2_Types`。
+  在每个任务目录中，`mpmissions/<mapName>/db/DZMMV2_Types` 下都有一个 Windows 目录联接，指向当前预设的 `type_files` 文件夹。
+  切换预设时，V2 会让该任务目录联接指向新预设；切换地图时，则会为新选中的任务目录创建相应联接。`<ce>` 中的 `folder` 属性始终保持为 `db/DZMMV2_Types`。V2 从不会将类型文件本身复制到 mpmissions 中，只会在该位置创建 db/DZMMV2_Types 目录联接。
+- `db/DZMMV2_Types` 是文件夹链接（目录联接），而不是文件的另一份独立副本。
+- 通过 `DZMMV2_Types` 目录联接编辑 XML 文件（例如使用 VPP Admin Tool 编辑），实际修改的是当前预设 `type_files` 文件夹中的文件。
+- 请勿自行重命名、删除或修改 `DZMMV2_Types`；点击 Apply 时由 V2 负责管理。保存、加载或清除世界都不会改变该目录联接的指向。如果目录联接损坏或指向错误位置，点击 Apply 进行修复。
+- 如果你手动删除了 V2 的数据目录，`db/` 下可能会遗留一个损坏的目录联接。目录联接本身并不包含类型文件。如需清理，只删除目录联接本身，**不要**删除它指向的文件夹。
 
-- V2 labels its own `<ce>` block with `dzmmv2-managed-by="DayZ-Mod-Manager-V2"`. When you click Apply, switch maps or presets, or edit type files, V2 updates only the `<file>` entries in that marked block. The `<ce>` element and marker stay in place even if the block has no entries.
+- V2 会使用 `dzmmv2-managed-by="DayZ-Mod-Manager-V2"` 标记自己的 `<ce>` 配置块。点击 Apply、切换地图或预设，或者编辑类型文件时，V2 只会更新该标记配置块中的 `<file>` 条目。即使该配置块中没有任何条目，`<ce>` 元素及其标记也会保留。
 
 <img width="80%" alt="Steam installations" src="./assets/cfgcore_ce_block.png" />
 
-- V2 leaves other `<ce>` blocks alone, including the older V2 `./db/ModTypes` block and blocks created by other tools. It does not change entries it does not manage.
+- 对于其他 `<ce>` 配置块，V2 不会进行处理，包括旧版 V2 使用的 `./db/ModTypes` 配置块，以及由其他工具创建的配置块。V2 不会修改自己不负责管理的条目。
 
 
-#### Type-file maintenance
+#### 类型文件维护
 
-- Every `.xml` file directly inside `type_files/` is managed by V2. Files added through Windows Explorer appear in the table automatically the next time the page refreshes.
-- Files without a role assignment are shown as `(Unassigned)` and are excluded from `cfgeconomycore.xml` until you assign a role.
-- Use **Remove Selected** (or press `Delete` in the table) to remove files from `type_files` and delete their role assignments. You can also edit, rename, or delete files through Windows Explorer.
-- If `type_files.json` is malformed, V2 leaves it untouched, reports the problem, and does not update `cfgeconomycore.xml`. Back it up and fix or delete it before editing types again.
-- When saving assignments, V2 removes entries for files that no longer exist. If the `type_files` folder cannot be read, the save is aborted so valid assignments are never wiped.
-- Warn you before editing types if the preset already has a saved world or a live world. DayZ reads these files when a world is first created, so changes affect future item spawns and newly created saves—not items already spawned in the current world.
-- Use the buttons beside **Types Config** and **Current Map** to open the active preset's `type_files` or `profiles` folder in File Explorer.
+- 如果 `type_files` 中存在某个 XML 文件，但 `types_config.json` 中没有记录该文件，V2 会将其标记为 `(untracked)`。这样，手动编辑遗留的文件、删除失败后残留的文件或旧版本留下的文件仍然可见，你可以将其移除。V2 管理的 `<ce>` 配置块只会引用已追踪的文件。
+- 覆盖或删除已配置的类型文件之前，会要求你确认。
+- 提供 **Remove Selected（移除所选项）** 和 **Clean Invalid（清理无效项）** 工具，用于清理已配置文件。
+- 如果预设已有进度存档或实时世界存储，编辑类型配置前会发出警告。DayZ 会在世界首次创建时读取这些文件，因此修改会影响之后的物品生成以及之后新建的存档，但不会影响当前世界中已经生成的物品。
+- 使用 **Types Config** 和 **Current Map** 旁边的按钮，可以在文件资源管理器中打开当前预设的 `type_files` 或 `profiles` 文件夹。
 
-> **Upgrading from an older V2 release:** older versions created a `<ce>` block without a marker. V2 cannot tell that this block belongs to it, so it leaves the old block in place and creates a new marked block beside it. DayZ reads <file> entries from every <ce> block, so until you remove the old block yourself, the same type files may be referenced twice.Manually remove any unmarked `<ce>` block created by an older V2 version. In 2.0.x these blocks point to `db/ModTypes`, for example `<ce folder="db/ModTypes">...</ce>`. V2 leaves blocks created by other tools untouched. If it finds such a block, it logs a warning but does not migrate it automatically.
+> **从较早的 V2 版本升级：** 旧版本创建的 `<ce>` 配置块没有标记。V2 无法判断该配置块是否由自己创建，因此会保留旧配置块，并在其旁边新建一个带标记的配置块。DayZ 会读取每个 <ce> 配置块中的 <file> 条目，因此在手动删除旧配置块之前，旧块和新块可能会重复引用同一批类型文件。请手动删除旧版 V2 创建的、没有标记的 `<ce>` 配置块。在 2.0.x 版本中，这些配置块指向 `db/ModTypes`，例如 `<ce folder="db/ModTypes">...</ce>`。V2 不会改动其他工具创建的配置块。如果检测到此类配置块，V2 会在日志中发出警告，但不会自动迁移。
 
-### Presets and progress saves
+### 预设与进度存档
 
-V2 is organized around **presets**. Each preset is a separate DayZ server setup with its own `serverDZ.cfg`, mod order, `type_files.json`, `type_files`, profiles, and `instanceId`. A **save** is a snapshot of the world at a particular point in time. A preset can have multiple saves; those saves belong to the same preset and therefore share the same server setup.
+V2 以**预设**为核心进行组织。每个预设都是一套独立的 DayZ 服务器配置，拥有自己的 `serverDZ.cfg`、模组顺序、类型配置、`type_files`、profiles 和 `instanceId`。**存档**则是某个时间点的世界状态快照。一个预设可以包含多个存档；这些存档都属于同一个预设，因此共用同一套服务器配置。
 
-#### Creating and configuring presets
+#### 创建和配置预设
 
-- Each map gets a `__default_preset__` the first time you apply that map. This preset cannot be renamed or deleted. V2 creates it either during the first run (for the first map it finds, once the server path and batch file are set) or when you select that map.
-- Use **[Add Preset]** to create your own preset. Its `profiles` folder starts empty, and presets never share profile data.
-- Duplicate the current preset to copy its `serverDZ.cfg`, mod order, `type_files.json`, and generated type files. **Profiles and saves are not copied.** You can duplicate it for another map. In that case, V2 rewrites the `template` line in the copied `serverDZ.cfg` to the target map's name and assigns a new `instanceId`.
-- Preset names can use letters, numbers, `.`, `_`, `-` and `+`, but **cannot contain spaces**. They also cannot end with a dot or use a reserved Windows device name. V2 passes the active preset's `serverDZ.cfg` / `profiles` paths to the server without quotes (`-config=%serverConfig%`, `-profiles=%serverProfile%`). DayZ Server does not accept a quoted `-config` value, so spaces in a preset name would stop the server from starting.
-- When V2 creates a preset, it copies an existing `serverDZ.cfg` and changes only `template` (the map) and `instanceId`:
-  - A duplicated preset copies its source preset's `serverDZ.cfg`. If that file is missing, V2 cannot create the duplicate.
-  - A new user-created preset copies the map's `__default_preset__\serverDZ.cfg`. If that file is missing, V2 cannot add the preset.
-- `__default_preset__` copies `<serverPath>\serverDZ.cfg`. If that root config has a valid `instanceId` that no preset is using yet, the default preset keeps it. If another preset already uses that ID, V2 assigns a new one and logs a warning. Each ID identifies a subfolder in `DZMMV2_ModList`, so only one preset can use the root config's ID.
-- V2 copies `serverDZ.cfg` only when a preset is first created. If you later delete an existing preset's `serverDZ.cfg`, V2 will report that it is missing and will not recreate it; restore the file manually before using the preset again. V2 rebuilds a missing `preset-meta.json` automatically **only for `__default_preset__`**, keeping its `instanceId`. If a user-created preset is missing this file, V2 reports the preset as incomplete. To recreate the default preset, delete its `__default_preset__` folder; V2 creates it again the next time you apply the map.
+- 首次应用某张地图时，V2 会为该地图创建一个 `__default_preset__`。此预设不能重命名或删除。V2 会在首次运行时创建它（前提是已设置服务器路径和批处理文件，并且这是 V2 找到的第一张地图），或者在你选择该地图时创建它。
+- 使用 **[Add Preset]** 创建自己的预设。新预设的 `profiles` 文件夹初始为空，不同预设之间不会共享配置文件数据。
+- 复制当前预设，可以一并复制其 `serverDZ.cfg`、模组顺序、类型配置和生成的类型文件。**不会复制 Profiles 和存档。** 你也可以将预设复制到另一张地图。在这种情况下，V2 会将复制后的 `serverDZ.cfg` 中的 `template` 行重写为目标地图的名称，并分配一个新的 `instanceId`。
+- 预设名称可以使用字母、数字、`.`、`_`、`-` 和 `+`，但**不能包含空格**。名称也不能以句点结尾，或使用 Windows 保留设备名称。V2 会在不加引号的情况下，将当前预设的 `serverDZ.cfg` / `profiles` 路径传递给服务器（`-config=%serverConfig%`、`-profiles=%serverProfile%`）。DayZ Server 不接受带引号的 `-config` 值，因此预设名称中含有空格会导致服务器无法启动。
+- 创建预设时，V2 会复制现有的 `serverDZ.cfg`，并且只修改 `template`（地图）和 `instanceId`：
+  - 复制预设时，会复制来源预设的 `serverDZ.cfg`。如果该文件不存在，V2 就无法创建副本。
+  - 创建新的用户预设时，会复制该地图下 `__default_preset__\serverDZ.cfg`。如果该文件不存在，V2 就无法添加预设。
+- `__default_preset__` 会复制 `<serverPath>\serverDZ.cfg`。如果该根目录配置文件中的 `instanceId` 有效，且尚未被任何预设使用，那么默认预设会保留该值。如果另一个预设已经使用了该 ID，V2 就会分配一个新 ID 并记录警告。每个 ID 对应 `DZMMV2_ModList` 中的一个子文件夹，因此只能有一个预设使用根目录配置文件中的 ID。
+- V2 只会在首次创建预设时复制 `serverDZ.cfg`。如果你之后删除了某个已有预设的 `serverDZ.cfg`，V2 会报告文件缺失，但不会重新创建；再次使用该预设之前，请手动恢复此文件。对于 `__default_preset__`，如果 `preset-meta.json` 缺失，V2 会自动重建该文件，**并保留原有的 `instanceId`**。如果用户创建的预设缺少此文件，V2 会将该预设报告为不完整。若要重新创建默认预设，请删除其 `__default_preset__` 文件夹；下次应用该地图时，V2 会再次创建它。
 
-#### World and save management
+#### 世界与存档管理
 
-- Presets for the same map keep separate worlds by using different `instanceId` values. Switching presets therefore does not overwrite another preset's live world (`storage_<instanceId>`).
-- **Add Save** copies the active preset's current world progress. It copies `storage_<instanceId>` and adds `save-meta.json`. **Add Save works only after the live world storage exists**, so start the server at least once first. Check that the live-world indicator is green before adding a save.
-- Loading a save restores the world only. It does not change the preset's mods, types, or profiles.
-- Use Wipe World to delete the preset's live world storage and start with a fresh world next time you launch the server. The live-world indicator turns gray.
-- The save list marks the `storage_<id>` that do not belong to any preset as `(orphaned)`. They may be left by a deleted preset or may predate V2, and you can delete them from the list.
-- Deleting a preset removes its preset folder (including `serverDZ.cfg`, profiles, saves, and `type_files`) and its `DZMMV2_ModList\<instanceId>` junction folder. It does not delete the live world `storage_<instanceId>` under `mpmissions/<mapName>`. That world appears as `(orphaned)` storage in the **Progress Saves** list. You can delete it there separately if you no longer need it.
-- You must stop the DayZ Server before using Save, Load, Wipe, or Rename Save, or switching, renaming, or deleting a preset.
-- Loading a save replaces the current live-world storage with the saved copy.
+- 同一张地图下的不同预设通过使用不同的 `instanceId` 来保存各自独立的世界。因此，切换预设不会覆盖其他预设的实时世界（`storage_<instanceId>`）。
+- **Add Save** 会复制当前预设的世界进度，复制 `storage_<instanceId>` 并新增 `save-meta.json`。**只有实时世界存储文件夹 storage_<instanceId> 已存在时，Add Save 才能使用**，因此请至少先启动一次服务器。添加存档之前，请确认实时世界指示灯为绿色。
+- 加载存档只会还原世界，不会更改预设的模组、类型配置或 profiles。
+- 使用 Wipe World 可以删除当前预设的实时世界存储，这样下次启动服务器时就会生成一个全新的世界。实时世界指示灯会变成灰色。
+- 如果 `storage_<id>` 不属于任何预设，存档列表会将其标记为 `(orphaned)`。它们可能是删除预设后遗留的文件夹，也可能是在 V2 出现之前就已存在的文件夹；你可以直接从列表中删除它们。
+- 删除预设时，会移除该预设文件夹（包括 `serverDZ.cfg`、profiles、存档和 `type_files`），以及对应的 `DZMMV2_ModList\<instanceId>` 目录联接文件夹。但它**不会**删除 `mpmissions/<mapName>` 下的实时世界 `storage_<instanceId>`。该世界会在 **Progress Saves** 列表中显示为 `(orphaned)` 存储。如果不再需要，可以在列表中单独将其删除。
+- 使用 Save、Load、Wipe 或 Rename Save，或者切换、重命名、删除预设之前，必须先停止 DayZ Server。
+- 加载存档时，当前实时世界存储会被存档副本替换。
 
-> **Existing worlds:** V2 connects a preset to an existing `storage_<instanceId>` folder when the folder's ID matches that preset's `instanceId` and the folder is under `mpmissions/<mapName>`. Ownership is decided only by this ID match; V2 does not provide a separate "attach this folder to a preset" action. Worlds with no matching preset appear as `(orphaned)` in the **Progress Saves** list and can be deleted.
+> **已有世界：** 如果某个现有 `storage_<instanceId>` 文件夹的 ID 与预设的 `instanceId` 匹配，并且该文件夹位于 `mpmissions/<mapName>` 下，V2 就会将该预设连接到这个世界。V2 仅根据 ID 是否匹配来判断归属，不提供单独的“将此文件夹关联到某个预设”操作。没有匹配预设的世界会在 **Progress Saves** 列表中显示为 `(orphaned)`，并且可以删除。
 
-### Settings and data storage
+### 设置与数据存储
 
-V2 stores its settings and save data in a dedicated folder.
+V2 会将设置和存档数据保存在专用文件夹中。
 
-Before a server path is configured:
+尚未配置服务器路径时：
 
 ```text
 %LOCALAPPDATA%\DayZ-Mod-Manager-V2
 ```
 
-After a server path is configured:
+配置服务器路径后：
 
 ```text
 <serverPath>\DayZ-Mod-Manager-V2
 ```
 
-After you change the server path and Apply successfully, V2 moves its data files to the new location. A small pointer file in `%LOCALAPPDATA%` remembers which data folder to use the next time V2 starts.
+更改服务器路径并成功点击 Apply 后，V2 会将数据文件移动到新位置。`%LOCALAPPDATA%` 中的一个小型指针文件会记住数据文件夹的位置，以便 V2 下次启动时使用。
 
-The data folder contains:
+数据文件夹的内容如下：
 
 ```text
 DayZ-Mod-Manager-V2\
@@ -433,7 +427,7 @@ DayZ-Mod-Manager-V2\
       │  ├─ preset-meta.json
       │  ├─ serverDZ.cfg
       │  ├─ mod_order.json
-      │  ├─ type_files.json
+      │  ├─ types_config.json
       │  ├─ type_files\
       │  ├─ profiles\
       │  └─ saves\
@@ -444,78 +438,76 @@ DayZ-Mod-Manager-V2\
          └─ (same structure)
 ```
 
-V2 stores each preset's `instanceId` in `preset-meta.json` (and can fall back to `serverDZ.cfg`). This ID tells DayZ which live-world folder to use: `mpmissions\<mapName>\storage_<instanceId>`.
+V2 会将每个预设的 `instanceId` 保存在 `preset-meta.json` 中（也可以回退到从 `serverDZ.cfg` 读取）。该 ID 会告知 DayZ 应使用哪个实时世界文件夹：`mpmissions\<mapName>\storage_<instanceId>`。
 
-The Settings tab also has **Auto-clean server log files on startup**. When enabled, V2 deletes `.rpt` and `.log` files from the active preset's `profiles` folder only if there are more than 20 of them in total. If there are 20 or fewer, it leaves them alone. This option is **off by default**. No cleanup happens while the DayZ server is running.
+设置选项卡还提供 **启动时自动清理服务器日志文件（Auto-clean server log files on startup）**。启用后，只有当前预设的 `profiles` 文件夹中 `.rpt` 和 `.log` 文件的总数超过 20 个时，V2 才会删除这些文件。如果总数为 20 个或更少，则不会进行清理。此选项**默认关闭**。DayZ 服务器运行时不会清理日志。
 
-Stop the DayZ server before switching maps or presets, editing type files, loading a save, or wiping the world.
+切换地图或预设、编辑类型配置、加载存档或清除世界之前，请先停止 DayZ 服务器。
 
 ---
 
-## Upgrading from an earlier version
+## 从旧版本升级
 
 > [!IMPORTANT]
-> Version **v2.1.0** changes the app's data/file layout, so it is not compatible with the layout used by older V2 versions. Starting with a clean setup is strongly recommended. Back up anything you want to keep first.
->
-> The filesystem-driven types refactor does **not** migrate the old `types_config.json`. Perform a fresh setup: import the XML files you need into the new preset's `type_files` folder and assign their roles again.
+> **v2.1.0** 更改了应用的数据/文件布局，因此与旧版 V2 使用的文件布局不兼容。强烈建议从全新配置开始。请先备份所有需要保留的内容。
 
-### Remove the older V2 installation
+### 移除旧版 V2
 
-1. Launch the old V2 build of DayZ Mod Manager.
-2. Unload all mods via the **Mod Manage** tab, then remove all configured types files using the **[Remove Selected]** button in the **Preset & Types** tab.
-3. Close the application and delete the old V2 executable (for example, `DayZModManagerV2-v2.0.x-win-x64.exe`).
-4. Delete the `DayZServer\DayZ-Mod-Manager-V2` folder, the old `DayZServer\ModList` folder (from older V2 versions), and `%LOCALAPPDATA%\DayZ-Mod-Manager-V2`.
+1. 启动旧版 DayZ 管理器 V2。
+2. 在 **模组管理** 选项卡中卸载所有模组，然后在 **预设与类型（Preset & Types）** 选项卡中使用 **[Remove Selected]** 按钮移除所有已配置的类型文件。
+3. 关闭应用程序，并删除旧版 V2 的可执行文件（例如 `DayZModManagerV2-v2.0.x-win-x64.exe`）。
+4. 删除 `DayZServer\DayZ-Mod-Manager-V2` 文件夹、旧版 V2 使用的 `DayZServer\ModList` 文件夹，以及 `%LOCALAPPDATA%\DayZ-Mod-Manager-V2`。
 
-Deleting `ModList` removes the folder links, not the Workshop mods they point to. Delete the junction folder itself; do not delete files by browsing through a junction.
+删除 `ModList` 只会移除文件夹链接，不会删除这些链接所指向的 Workshop 模组。请删除目录联接文件夹本身；不要通过浏览目录联接来删除其中的文件。
 
-### Install the new version
+### 安装新版本
 
-1. Download the latest V2 executable from the [V2 releases page](https://github.com/RichardVincent1324/DayZ-Local-Server-Mod-Manager-V2/releases/latest).
-2. Download the latest `LocalServer.example.bat` from the [original repository](https://github.com/RichardVincent1324/DayZ-Local-Server-Mod-Manager/blob/main/LocalServer.example.bat). Do this again for every V2 update, even if you already have an older copy of the batch file.
-3. Place both files in your DayZ Server root folder.
-4. Configure V2 again as described in [Getting Started](#getting-started).
+1. 从 [V2 Releases 页面](https://github.com/RichardVincent1324/DayZ-Local-Server-Mod-Manager-V2/releases/latest) 下载最新的 V2 可执行文件。
+2. 从[本仓库](https://github.com/RichardVincent1324/DayZ-Local-Server-Mod-Manager-V2/blob/main/LocalServer.example.bat)下载与 V2 2.1.0 配套的 `LocalServer.example.bat`。**每次更新 V2 时都要重新下载一次**，即使你已经有旧版批处理文件。
+3. 将这两个文件放入 DayZ Server 根目录。
+4. 按照[入门指南](#入门指南)重新配置 V2。
 
 ---
 
-## Required batch-file notes
+## 批处理文件必读说明
 
-The `LocalServer.example.bat` file is required for V2's normal launch workflow. It provides the batch-file structure that V2 is designed to update and use.
+`LocalServer.example.bat` 是 V2 正常启动流程所必需的文件。它提供了 V2 设计用于更新和调用的批处理文件结构。
 
-The template includes these important settings:
+模板包含以下重要设置：
 
-- `serverDirectory` — the folder where DayZ Server is installed.
-- `modList` — **required**; V2 updates this line when you apply your setup.
-- `serverProfile` — **required**; the active preset's profiles folder (updated by V2 when you click Apply).
-- `serverConfig` — **required**; the path to the active preset's `serverDZ.cfg` (updated by V2 when you click Apply; the template value is only a placeholder).
+- `serverDirectory` — DayZ Server 的安装目录。
+- `modList` — **必需**；应用配置时，V2 会更新这一行。
+- `serverProfile` — **必需**；当前预设的 profiles 文件夹（点击 Apply 时由 V2 更新）。
+- `serverConfig` — **必需**；当前预设的 `serverDZ.cfg` 路径（点击 Apply 时由 V2 更新；模板中的值仅为占位符）。
 
-The template starts `DayZServer_x64.exe` and can also launch the DayZ client through Steam. You can rename the batch file to anything you like; V2 uses whichever file you select in Settings.
+模板会启动 `DayZServer_x64.exe`，也可以通过 Steam 启动 DayZ 客户端。你可以随意重命名批处理文件；V2 会使用你在设置中选择的文件。
 
-All three lines (`modList`, `serverProfile`, `serverConfig`) must be present. If one is missing, V2 shows an error and blocks Apply, map or preset switching, and Start Server.
+三行配置（`modList`、`serverProfile`、`serverConfig`）都必须存在。如果缺少任何一行，V2 就会显示错误，并阻止 Apply、地图或预设切换以及 Start Server 操作。
 
-**Without this batch-file setup, V2 cannot update or start the expected launcher, so Apply, map/preset switching, and server launching will not work as intended.**
-
----
-
-## Important: Local servers and solo play only
-
-V2 is designed specifically for local DayZ environments, solo play, and single-player PvE.
-
-It does **not** provide a complete public-server administration stack and does not manage:
-
-- `.bikey` deployment.
-- `.bisign` files.
-- Server-side signature verification workflows.
-- Remote/headless server administration.
-
-If you run a public or shared dedicated server that requires signature verification and key management, use tools designed for that purpose.
+**如果没有完成此批处理文件配置，V2 就无法更新或启动预期的启动程序，因此 Apply、地图/预设切换和服务器启动都无法正常工作。**
 
 ---
 
-## Server and file layout
+## 重要：仅适用于本地服务器和单人游戏
 
-Once set up, your server folders may look like this:
+V2 专为 DayZ 本地环境、单人游戏和单人 PvE 设计。
 
-```text
+它**不提供完整的公共服务器管理工具链**，也不负责管理：
+
+- `.bikey` 部署。
+- `.bisign` 文件。
+- 服务端签名验证工作流程。
+- 远程服务器/无头服务器管理。
+
+如果你运行的是需要签名验证和密钥管理的公共服务器或共享专用服务器，请使用专门为此类用途设计的工具。
+
+---
+
+## 服务器与文件布局
+
+完成设置后，你的服务器目录可能如下所示：
+
+```
 <serverPath>\
 ├─ DayZ-Mod-Manager-V2\
 │  ├─ settings.json
@@ -525,95 +517,95 @@ Once set up, your server folders may look like this:
 │           ├─ preset-meta.json
 │           ├─ serverDZ.cfg
 │           ├─ mod_order.json
-│           ├─ type_files.json
+│           ├─ types_config.json
 │           ├─ type_files\
 │           ├─ profiles\
 │           └─ saves\
 ├─ LocalServer.bat
 ├─ DZMMV2_ModList\
-│  ├─ 1\                    -> junction folder for preset with instanceId 1
-│  │  ├─ @CF                -> junction pointing to Workshop mod
-│  │  └─ @AnotherMod        -> junction pointing to Workshop mod
-│  └─ 2\                    -> junction folder for another preset
+│  ├─ 1\                    -> instanceId 为 1 的预设对应的目录联接文件夹
+│  │  ├─ @CF                -> 指向 Workshop 模组的目录联接
+│  │  └─ @AnotherMod        -> 指向 Workshop 模组的目录联接
+│  └─ 2\                    -> 另一个预设对应的目录联接文件夹
 │     └─ ...
 ├─ mpmissions\
 │  └─ <mapName>\
 │     ├─ cfgeconomycore.xml
 │     ├─ db\
-│     │  └─ DZMMV2_Types         -> junction pointing to the active preset's type_files
+│     │  └─ DZMMV2_Types         -> 指向当前预设 type_files 文件夹的目录联接
 │     └─ storage_<instanceId>\
 └─ DayZServer_x64.exe
 ```
 
-The batch file's `modList`, `serverProfile`, and `serverConfig` lines tell the server to use the active preset's mods, `profiles` folder, and `serverDZ.cfg`. The marked `<ce>` block in `cfgeconomycore.xml` uses the fixed mission folder `db/DZMMV2_Types`. When you switch presets, the junction at that path points to the new preset's `type_files` folder, so V2 does not copy type files into the mission.
+批处理文件中的 `modList`、`serverProfile` 和 `serverConfig` 配置行会告知服务器使用当前预设的模组、`profiles` 文件夹和 `serverDZ.cfg`。`cfgeconomycore.xml` 中带标记的 `<ce>` 配置块使用固定的任务文件夹路径 `db/DZMMV2_Types`。切换预设时，该路径下的目录联接会指向新预设的 `type_files` 文件夹，因此 V2 不需要将类型文件复制到任务目录中。
 
 ---
 
-## Safety behavior
+## 安全机制
 
-V2 is designed to reduce accidental damage to your local server setup:
+V2 的设计目标之一，是降低本地服务器配置遭到意外破坏的风险：
 
-- Apply validates the environment before committing the configuration.
-- New junctions are prepared before old ones are cleaned up, so a failure during cleanup does not leave the server without a usable mod path.
-- A failed batch-file write does not remove junctions still referenced by the existing launcher configuration.
-- Before launch, V2 verifies that the mission-local type-files junction points to the active preset; a missing or mismatched junction blocks launch until Apply is run again.
-- A failed save/load copy reports an error. Note that loading a save deletes the live world before copying the stored one, so a failure partway through can leave the live world partially restored — keep backups of important worlds.
-- Save / Load / Wipe World operations (and preset switch / rename / delete) are blocked while the DayZ Server process is running.
-- Type-file import asks before overwriting an existing file, and Remove Selected asks before deleting files.
-- Starting the server is blocked when loaded mods are missing or when referenced type files are absent.
-- Apply, map/preset switching and Start Server are blocked when the launch batch file is missing any manager-owned line (`modList`, `serverProfile`, `serverConfig`).
-- Manager-owned changes are limited to the lines and files V2 is responsible for. V2 only reads the server-root `serverDZ.cfg`; it never writes it.
+- Apply 会在正式应用配置之前验证环境。
+- 新的目录联接会先于旧目录联接的清理准备好，因此即使清理过程中失败，服务器也不会失去可用的模组路径。
+- 如果批处理文件写入失败，V2 不会删除现有启动配置仍在引用的目录联接。
+- 启动前，V2 会验证任务目录中的类型文件目录联接是否指向当前预设；如果目录联接缺失或指向不匹配，V2 会阻止启动，直到再次执行 Apply。
+- 保存/加载时，如果复制操作失败，V2 会报告错误。请注意，加载存档时会先删除实时世界，再复制已保存的世界；如果复制过程在中途失败，实时世界可能只恢复了一部分，因此请务必备份重要世界。
+- 当 DayZ Server 进程正在运行时，Save / Load / Wipe World 操作（以及预设切换/重命名/删除）都会被禁止。
+- 覆盖或删除由 V2 管理的类型文件之前，类型配置操作会先征求确认。
+- 如果已加载的模组缺失，或者引用的类型文件不存在，V2 会阻止启动服务器。
+- 如果启动批处理文件缺少任何一行由管理器负责维护的配置（`modList`、`serverProfile`、`serverConfig`），V2 会阻止 Apply、地图/预设切换和 Start Server。
+- 由管理器负责的修改仅限于 V2 所负责的配置行和文件。V2 只会读取服务器根目录下的 `serverDZ.cfg`，绝不会写入该文件。
 
-Even so, we strongly recommend backing up important server configuration and save data before making major changes.
-
----
-
-## Requirements
-
-### For users
-
-- 64-bit Windows.
-- DayZ Standalone.
-- An installed and working local DayZ Server.
-- Installed Workshop mods, if you plan to use mods.
-- A compatible launch `.bat` file. **Download `LocalServer.example.bat` from the original repository as described above.**
-
-### For developers
-
-- Windows.
-- [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0).
-- Visual Studio 2022 or another development environment that supports .NET 8 and WPF.
+即便如此，仍建议你在进行较大改动之前，备份重要的服务器配置和存档数据。
 
 ---
 
-## Build from source
+## 系统要求
 
-To get the source code, clone the repository:
+### 用户
+
+- 64 位 Windows。
+- DayZ 独立版（Standalone）。
+- 已安装且能够正常运行的 DayZ 本地服务器。
+- 已安装的 Workshop 模组（如果你计划使用模组）。
+- 兼容的启动 `.bat` 文件。**请按照上文说明，从本仓库下载 `LocalServer.example.bat`。**
+
+### 开发者
+
+- Windows。
+- [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0)。
+- Visual Studio 2022，或其他支持 .NET 8 和 WPF 的开发环境。
+
+---
+
+## 从源代码构建
+
+获取源代码并克隆仓库：
 
 ```powershell
 git clone https://github.com/RichardVincent1324/DayZ-Local-Server-Mod-Manager-V2.git
 cd DayZ-Local-Server-Mod-Manager-V2
 ```
 
-Build the project:
+构建项目：
 
 ```powershell
 dotnet build DayZModManagerV2.sln
 ```
 
-Start the app from source:
+从源代码启动应用：
 
 ```powershell
 dotnet run --project src/DayZModManager.App
 ```
 
-Run the automated tests:
+运行自动化测试：
 
 ```powershell
 dotnet test DayZModManagerV2.sln
 ```
 
-### Publish a self-contained Windows x64 build
+### 发布独立运行的 Windows x64 版本
 
 ```powershell
 dotnet publish src/DayZModManager.App `
@@ -629,7 +621,7 @@ dotnet publish src/DayZModManager.App `
 
 ---
 
-## Project structure
+## 项目结构
 
 ```text
 src/
@@ -641,117 +633,117 @@ tests/
 └─ DayZModManager.App.Tests/
 ```
 
-V2 keeps the main server and mod-management logic separate from the Windows interface. This makes the code easier to maintain and test.
+V2 将主要的服务器和模组管理逻辑与 Windows 图形界面分离。这种结构让代码更容易维护和测试。
 
 ---
 
 ## V1 → V2
 
-V2 was rebuilt from the ground up, rather than just given a new interface.
+V2 是从底层重新构建的版本，而不只是换了一个新界面。
 
 | V1 | V2 |
 | --- | --- |
 | PowerShell | C# / .NET 8 |
 | PowerShell GUI | WPF / MVVM |
-| Script-oriented architecture | Structured application architecture |
-| Root-level mod junction workflow | Dedicated `DZMMV2_ModList` junction folder |
-| Basic mod/types workflow | Integrated map, filesystem-driven types, and safety handling |
-| Lack of save management | Named progress saves with metadata and world snapshots |
-| Limited testability | Dedicated Core/App test projects |
+| 面向脚本的架构 | 结构化的应用程序架构 |
+| 根目录级别的模组目录联接工作流程 | 专用的 `DZMMV2_ModList` 目录联接文件夹 |
+| 基础的模组/类型文件工作流程 | 集成地图、类型文件、未追踪文件和安全处理 |
+| 缺少存档管理 | 带有元数据和世界快照的命名进度存档 |
+| 可测试性有限 | 独立的 Core/App 测试项目 |
 
-The original repository is still needed because it hosts the `LocalServer.example.bat` file required by V2.
-
----
-
-## Troubleshooting
-
-### V2 cannot find or update my batch file
-
-Make sure you downloaded the batch template from the original repository, placed it in your DayZ Server folder, and selected it in V2 Settings. It must contain all three V2-managed lines: `set "modList=-mod=...`, `set "serverProfile=...` and `set "serverConfig=...`. If one is missing, V2 shows an error and blocks Apply and Start Server.
-
-**Template:**
-https://github.com/RichardVincent1324/DayZ-Local-Server-Mod-Manager/blob/main/LocalServer.example.bat
-
-### Mods do not appear in the Available list
-
-- The DayZ client has been launched at least once since the mods were downloaded. Steam downloads the mods, but DayZ writes them into `!Workshop` only after the client runs.
-- V2 has been reopened after the DayZ client ran, and the **Available** list has been refreshed.
-
-### Mods do not load correctly
-
-Check the following:
-
-- The Workshop path points to the folder that contains your `@...` mod folders.
-- The mods you want are in the **Loaded** list.
-- Apply finished without an error.
-- The generated `DZMMV2_ModList\<instanceId>` folder links exist.
-- The selected batch file contains the mod list written by V2.
-- `verifySignatures = 0;` is set for this local/solo setup.
-
-### The server does not start
-
-Try running your batch file manually, then check the following:
-
-- `serverDirectory` points to your DayZ Server folder.
-- `DayZServer_x64.exe` is present in that folder.
-- `serverDZ.cfg` exists both in the server root **and** in the active preset folder.
-- The server port and other launch settings are correct.
-- `verifySignatures = 0;` is set in the **active preset's** `serverDZ.cfg`. For presets created earlier, check the preset config itself; changing the server-root config later does not update existing presets.
-- V2 does not report any missing mods or type files when you click Start Server.
-
-### Custom items do not spawn
-
-In **Preset & Types**, check that the required XML files are in the active preset's `type_files` folder and listed in `cfgeconomycore.xml`.
-
-Changing type files does not change items that have already spawned in the current world. To apply the changes to a fresh world, wipe the world or start from a new save.
-
-### Add Save reports that no storage folder exists
-
-Start the server at least once so DayZ creates the world folder. `Add Save` copies the live `storage_<instanceId>` folder, so you cannot save until that folder exists.
-
-### Save / Load / Wipe World is unavailable
-
-Stop DayZ Server first. V2 blocks save and preset operations that can change the world while the server is running.
-
-### A preset is missing or incomplete
-
-V2 reports what is missing, such as the preset folder, `preset-meta.json`, or `serverDZ.cfg`. For `__default_preset__`, delete its folder and V2 will recreate it the next time you apply the map. For a user-created preset, restore the missing file, or delete and recreate the preset. The live world of a deleted preset remains as `(orphaned)` storage and can be removed from the save list.
+V2 所需的 `LocalServer.example.bat` 模板现在随本仓库提供。原版 V1 已不再作为当前开发版本维护；最新版本请前往 `DayZ-Local-Server-Mod-Manager` 仓库。
 
 ---
 
-## Contributing
+## 故障排除
 
-Bug reports, suggestions, and improvements are welcome.
+### V2 无法找到或更新我的批处理文件
 
-When reporting a problem, please tell us:
+请确认你已从本仓库下载批处理模板，将它放在 DayZ Server 文件夹中，并在 V2 的设置中选中了该文件。模板必须包含全部三行由 V2 管理的配置：`set "modList=-mod=...`、`set "serverProfile=...` 和 `set "serverConfig=...`。如果缺少其中任何一行，V2 都会显示错误，并阻止 Apply 和 Start Server。
 
-- What you were trying to do.
-- What you expected to happen.
-- What actually happened.
-- Any relevant error messages or screenshots.
-- Your DayZ/server settings, when relevant.
+**模板：**
+https://github.com/RichardVincent1324/DayZ-Local-Server-Mod-Manager-V2/blob/main/LocalServer.example.bat
 
-Use this repository to report issues or submit pull requests.
+### 模组没有出现在可用列表中
+
+- 模组下载完成后，至少启动过一次 DayZ 客户端。Steam 只负责下载模组，DayZ 客户端运行后才会把它们写入 `!Workshop`。
+- 在 DayZ 客户端运行之后重新打开过 V2，并刷新了**可用**列表。
+
+### 模组无法正常加载
+
+请检查以下项目：
+
+- Workshop 路径是否指向直接包含 `@...` 模组文件夹的目录。
+- 你想使用的模组是否位于 **已加载（Loaded）** 列表中。
+- Apply 是否已成功完成，且没有出现错误。
+- 是否存在生成的 `DZMMV2_ModList\<instanceId>` 目录联接文件夹。
+- 所选批处理文件中是否包含由 V2 写入的模组列表。
+- 对于此本地/单人配置，是否已设置 `verifySignatures = 0;`。
+
+### 服务器无法启动
+
+尝试手动运行批处理文件，然后检查以下项目：
+
+- `serverDirectory` 是否指向你的 DayZ Server 文件夹。
+- 该文件夹中是否存在 `DayZServer_x64.exe`。
+- 服务器根目录和当前预设文件夹中是否都存在 `serverDZ.cfg`。
+- 服务器端口和其他启动设置是否正确。
+- 当前预设的 `serverDZ.cfg` 中是否设置了 `verifySignatures = 0;`。对于较早创建的预设，请检查预设自身的配置文件；之后修改服务器根目录下的配置文件不会更新已有预设。
+- 点击 Start Server 时，V2 是否报告存在缺失的模组或类型文件。
+
+### 自定义物品不会生成
+
+在 **预设与类型（Preset & Types）** 中，检查所需的 XML 文件是否位于当前预设的 `type_files` 文件夹中，以及是否已列入 `cfgeconomycore.xml`。
+
+修改类型文件不会改变当前世界中已经生成的物品。若要让更改应用于一个全新的世界，请清除当前世界或从新存档开始。
+
+### Add Save 提示不存在存储文件夹
+
+至少启动一次服务器，让 DayZ 创建世界文件夹。`Add Save` 会复制实时的 `storage_<instanceId>` 文件夹，因此只有该文件夹存在后才能创建存档。
+
+### Save / Load / Wipe World 不可用
+
+请先停止 DayZ Server。当服务器正在运行时，V2 会禁止可能改变世界状态的存档和预设操作。
+
+### 预设缺失或不完整
+
+V2 会报告具体缺少的内容，例如预设文件夹、`preset-meta.json` 或 `serverDZ.cfg`。对于 `__default_preset__`，删除其文件夹后，V2 会在下次应用地图时重新创建它。对于用户创建的预设，请恢复缺失的文件，或者删除并重新创建该预设。已删除预设的实时世界仍会作为 `(orphaned)` 存储保留，并且可以从存档列表中移除。
 
 ---
 
-## License
+## 参与贡献
 
-This project is licensed under the [MIT License](LICENSE).
+欢迎提交错误报告、建议和改进意见。
+
+提交问题时，请尽量说明：
+
+- 你当时想要执行什么操作。
+- 你预期会发生什么。
+- 实际发生了什么。
+- 相关的错误消息或截图。
+- 相关的 DayZ/服务器设置。
+
+请通过此仓库提交问题报告或 Pull Request。
 
 ---
 
-## Disclaimer
+## 许可证
 
-This is an independent community-made tool.
-
-**DayZ** is a trademark of Bohemia Interactive. This project is not affiliated with Bohemia Interactive or endorsed by the company.
+本项目采用 [MIT License](LICENSE) 许可。
 
 ---
 
-## Links
+## 免责声明
 
-- [Download the latest V2 release](https://github.com/RichardVincent1324/DayZ-Local-Server-Mod-Manager-V2/releases/latest)
-- [V2 repository](https://github.com/RichardVincent1324/DayZ-Local-Server-Mod-Manager-V2)
-- [Original V1 repository](https://github.com/RichardVincent1324/DayZ-Local-Server-Mod-Manager)
-- [Required `LocalServer.example.bat` template](https://github.com/RichardVincent1324/DayZ-Local-Server-Mod-Manager/blob/main/LocalServer.example.bat)
+这是一个由社区独立制作的工具。
+
+**DayZ** 是 Bohemia Interactive 的商标。本项目与 Bohemia Interactive 没有任何关联，也未获得该公司的认可。
+
+---
+
+## 相关链接
+
+- [最新项目仓库（DayZ-Local-Server-Mod-Manager）](https://github.com/RichardVincent1324/DayZ-Local-Server-Mod-Manager)
+- [当前旧版 V2 仓库](https://github.com/RichardVincent1324/DayZ-Local-Server-Mod-Manager-V2)
+- [旧版 V2 下载页](https://github.com/RichardVincent1324/DayZ-Local-Server-Mod-Manager-V2/releases/latest)
+- [V2 2.1.0 配套的 `LocalServer.example.bat` 模板](https://github.com/RichardVincent1324/DayZ-Local-Server-Mod-Manager-V2/blob/main/LocalServer.example.bat)
